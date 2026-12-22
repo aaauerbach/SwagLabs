@@ -1,9 +1,8 @@
-import config from '../../data/config.json';
 import { LoginPage } from './loginElementsMap';
 
 export class LoginActions extends LoginPage {
   async acessar(): Promise<void> {
-    await this.page.goto(config.baseUrl);
+    await this.page.goto('/');
   }
 
   async preencherCredenciais(usuario: string, senha: string = ''): Promise<void> {

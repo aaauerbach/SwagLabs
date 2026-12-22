@@ -44,7 +44,7 @@ test('Cenário: CT-03 Adicionar itens ao carrinho de compras e verificar a quant
     const homeActions = new HomeActions(authenticatedPage);
 
     await test.step('Dado que eu adicione 3 itens ao carrinho de compras', async () => {
-        await homeActions.clicarBotaoProduto(1, 3, 7);
+        await homeActions.clicarBotaoProduto(1, 3, 5);
     });
 
     await test.step('Então devo ver a quantidade de itens no carrinho igual a 3', async () => {
