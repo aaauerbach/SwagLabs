@@ -139,6 +139,7 @@ test.describe('Funcionalidade: Login no SauceDemo', () => {
         await test.step('E clico no botão de logout', async () => {
             await homeActions.clicarMenuHambuguer();
             await homeActions.clicarLogout();
+            await expect(page).toHaveURL('/');
         });
     });
 });
