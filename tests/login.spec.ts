@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { LoginActions } from '../pagesObjects/login/loginActions';
+import { HomeActions } from '../pagesObjects/home/homeActions';
 import users from '../data/users.json';
 
 test.describe('Funcionalidade: Login no SauceDemo', () => {
@@ -113,6 +114,31 @@ test.describe('Funcionalidade: Login no SauceDemo', () => {
         await test.step('Então deve retornar um erro informando que o usuário está bloqueado', async () => {
             await expect(loginActions.errorMessage).toBeVisible();
             await expect(loginActions.errorMessage).toContainText('Sorry, this user has been locked out.');
+        });
+    });
+
+    test('Cenário: CT-06 Logout com usuário válido', async ({ page }) => {
+        const loginActions = new LoginActions(page);
+        const homeActions = new HomeActions(page);
+
+        await test.step('Dado que eu acesso a página de login do SauceDemo', async () => {
+            await loginActions.acessar();
+        });
+
+        await test.step('Quando eu preencho as credenciais do usuário válido', async () => {
+            await loginActions.preencherCredenciais(
+                users.validUser.username,
+                users.validUser.password
+            );
+        });
+
+        await test.step('E clico no botão de login', async () => {
+            await loginActions.clicarLogin();
+        });
+
+        await test.step('E clico no botão de logout', async () => {
+            await homeActions.clicarMenuHambuguer();
+            await homeActions.clicarLogout();
         });
     });
 });
