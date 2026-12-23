@@ -13,6 +13,8 @@ export class HomePage {
     readonly resetAppState: Locator;
     readonly inventoryItems: Locator;
     readonly shoppingCart: Locator;
+    readonly inventoryItemName: Locator;
+    readonly inventoryItemPrice: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -27,5 +29,7 @@ export class HomePage {
         this.resetAppState = page.locator('#reset_sidebar_link');
         this.inventoryItems = page.locator('.inventory_item');
         this.shoppingCart = page.locator('.shopping_cart_link');
+        this.inventoryItemName = page.locator('.inventory_item_name');
+        this.inventoryItemPrice = page.locator('.inventory_item_price');
     }  
 }

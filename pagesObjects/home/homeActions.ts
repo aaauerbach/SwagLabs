@@ -1,5 +1,10 @@
 import { HomePage } from './homeElementsMap';
 
+export type ProdutoSelecionado = {
+    nomeProduto: string;
+    preco: string;
+};
+
 export class HomeActions extends HomePage {
     async clicarMenuHambuguer(): Promise<void> {
         await this.menuHamburguer.click();
@@ -37,11 +42,32 @@ export class HomeActions extends HomePage {
         await this.resetAppState.click();
     }
 
-    async clicarBotaoProduto(...posicoes: number[]): Promise<void> {
+    async clicarBotaoAddToCart(...posicoes: number[]): Promise<ProdutoSelecionado[]> {
+        const produtosSelecionados: ProdutoSelecionado[] = [];
+
+        for (const posicao of posicoes) {
+            const item = this.inventoryItems.nth(posicao - 1);
+            const nome = await this.inventoryItemName.nth(posicao - 1).textContent();
+            const preco = await this.inventoryItemPrice.nth(posicao - 1).textContent();
+
+            produtosSelecionados.push({
+                nomeProduto: nome?.trim() ?? '',
+                preco: preco?.trim() ?? '',
+            });
+
+            await item
+                .getByRole('button', { name: 'Add to cart' })
+                .click();
+        }
+
+        return produtosSelecionados;
+    }
+
+    async clicarBotaoRemove(...posicoes: number[]): Promise<void> {
         for (const posicao of posicoes) {
             await this.inventoryItems
             .nth(posicao - 1)
-            .getByRole('button', { name: /add to cart|remove/i })
+            .getByRole('button', { name: 'Remove' })
             .click();
         }
     }
