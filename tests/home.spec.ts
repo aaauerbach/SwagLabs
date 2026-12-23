@@ -52,3 +52,20 @@ test('Cenário: CT-03 Adicionar itens ao carrinho de compras e verificar a quant
         expect(quantidadeItens).toBe(3);
     });    
 });
+
+test('Cenário: CT-04 Adicionar itens ao carrinho, remover itens e verificar a quantidade', async ({ authenticatedPage }) => {
+    const homeActions = new HomeActions(authenticatedPage);
+
+    await test.step('Dado que eu adicione 3 itens ao carrinho de compras', async () => {
+        await homeActions.clicarBotaoProduto(1, 3, 5);
+    });
+
+    await test.step('E eu remova 1 item do carrinho de compras', async () => { 
+        await homeActions.clicarBotaoProduto(3);
+    });
+
+    await test.step('Então devo ver a quantidade de itens no carrinho igual a 2', async () => {
+        const quantidadeItens = await homeActions.obterQuantidadeItensCarrinho();
+        expect(quantidadeItens).toBe(2);
+    });    
+});
