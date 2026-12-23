@@ -6,6 +6,7 @@ test-results/
 playwright-report/
 blob-report/
 playwright/.cache/
+test-results/downloads/
 
 # Variáveis de ambiente e segredos
 .env
